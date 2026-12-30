@@ -24,3 +24,30 @@ figcaption { font-size: .85rem; margin-top: 8px; opacity: .8; }
 .block { padding-block: 64px; }
 .narrow { max-width: 620px; }
 .kicker { text-transform: uppercase; letter-spacing: 2px; font-size: .75rem; font-weight: 800; margin: 0 0 12px; }
+
+.topbar { background: var(--pine); color: #fff; position: sticky; top: 0; z-index: 10; }
+.topbar-row { display: flex; justify-content: space-between; align-items: center; min-height: 68px; }
+.logo { font: 800 1.45rem Sora, Arial, sans-serif; text-decoration: none; }
+.logo b { color: var(--orange); }
+.menu { display: flex; align-items: center; gap: 24px; }
+.menu a { text-decoration: none; font-weight: 600; padding: 4px 0; border-bottom: 3px solid transparent; }
+.menu a:hover, .menu a[aria-current="page"] { border-color: var(--lime); }
+.menu .menu-cta { background: var(--lime); color: var(--pine); padding: 6px 18px; border-radius: 30px; }
+.menu-btn { display: none; background: none; color: #fff; border: 1px solid #fff; border-radius: 8px; padding: 6px 14px; }
+
+.hero { background: var(--pine); color: #fff; padding-block: 70px 90px; }
+.hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
+.hero mark { background: none; color: var(--lime); }
+.lead { max-width: 540px; color: #cfe0da; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.button { display: inline-block; background: var(--orange); color: var(--ink); border: 2px solid var(--orange); border-radius: 30px; padding: 11px 26px; font: 800 .95rem Manrope, Arial, sans-serif; text-decoration: none; cursor: pointer; }
+.button.ghost { background: transparent; color: #fff; border-color: #fff; }
+
+.ticket { background: var(--cream); color: var(--ink); border-radius: 18px; padding: 26px; transform: rotate(-2deg); box-shadow: 12px 12px 0 var(--orange); }
+.ticket-label { margin: 0; font-weight: 800; letter-spacing: 3px; font-size: .75rem; }
+.ticket-date { font: 700 1.2rem Sora, Arial, sans-serif; margin: 0; padding-bottom: 14px; border-bottom: 2px dashed var(--line); }
+.ticket-date span { font-size: 4.5rem; display: block; line-height: 1.1; }
+.ticket dl div { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+.ticket dt { color: var(--muted); }
+.ticket dd { margin: 0; font-weight: 800; text-align: right; }
+.countdown { background: var(--lime); border-radius: 8px; text-align: center; font-weight: 800; padding: 8px; margin: 0; }
