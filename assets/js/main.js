@@ -11,3 +11,14 @@ if (countdown) {
   countdown.textContent = sisa > 0 ? `${sisa} hari lagi` : "Acara sudah dimulai";
 }
 
+const tombolFilter = document.querySelectorAll("[data-filter]");
+tombolFilter.forEach((tombol) => {
+  tombol.addEventListener("click", () => {
+    tombolFilter.forEach((t) => t.setAttribute("aria-pressed", String(t === tombol)));
+    document.querySelectorAll("#rundownBody tr").forEach((baris) => {
+      const pilihan = tombol.dataset.filter;
+      baris.hidden = pilihan !== "semua" && baris.dataset.type !== pilihan;
+    });
+  });
+});
+
