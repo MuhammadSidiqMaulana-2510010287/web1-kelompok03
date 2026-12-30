@@ -1,0 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Sora:wght@700;800&display=swap");
+
+:root {
+  --pine: #0f3d36;
+  --orange: #ff6b35;
+  --lime: #d7f264;
+  --cream: #fbf7ee;
+  --ink: #14201d;
+  --muted: #56655f;
+  --line: #d9d3c3;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Manrope, Arial, sans-serif; line-height: 1.65; color: var(--ink); background: var(--cream); }
+h1, h2, h3 { font-family: Sora, Arial, sans-serif; line-height: 1.2; margin: 0 0 14px; }
+h1 { font-size: clamp(2.1rem, 5.5vw, 3.8rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; height: auto; }
+video { width: 100%; border-radius: 14px; }
+figure { margin: 0; }
+figcaption { font-size: .85rem; margin-top: 8px; opacity: .8; }
+.wrap { width: min(1080px, calc(100% - 36px)); margin-inline: auto; }
+.block { padding-block: 64px; }
+.narrow { max-width: 620px; }
+.kicker { text-transform: uppercase; letter-spacing: 2px; font-size: .75rem; font-weight: 800; margin: 0 0 12px; }
