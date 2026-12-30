@@ -1,0 +1,15 @@
+body { background: #f4f1e8; }
+.adm-bar { background: #0f3d36; }
+.navbar-brand { font-weight: 800; }
+.navbar-brand b { color: #ff6b35; }
+.navbar-brand small { font-size: .7rem; opacity: .75; }
+.adm-bar .nav-link.active { color: #d7f264 !important; font-weight: 700; }
+.card { border: 0; border-radius: 14px; box-shadow: 0 3px 14px rgba(15, 61, 54, .08); overflow: hidden; }
+.stat { border-left: 6px solid #ff6b35; }
+.stat .num { font-size: 1.7rem; font-weight: 800; color: #0f3d36; }
+.progress-bar { background: #0f3d36; }
+.btn-primary { --bs-btn-bg: #0f3d36; --bs-btn-border-color: #0f3d36; --bs-btn-hover-bg: #0a2b26; --bs-btn-hover-border-color: #0a2b26; --bs-btn-active-bg: #0a2b26; }
+.btn-outline-primary { --bs-btn-color: #0f3d36; --bs-btn-border-color: #0f3d36; --bs-btn-hover-bg: #0f3d36; --bs-btn-hover-border-color: #0f3d36; --bs-btn-active-bg: #0a2b26; }
+.table th, .table td { white-space: nowrap; }
+.status-select { min-width: 150px; }
+.btn-primary { --bs-btn-disabled-bg: #a9b5b1; --bs-btn-disabled-border-color: #a9b5b1; }
