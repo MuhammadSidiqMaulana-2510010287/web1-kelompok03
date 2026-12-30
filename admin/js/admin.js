@@ -61,6 +61,16 @@ function badgeBayar(status) {
 }
 
 function isiBaris(p) {
+  if (halaman === "pendaftar") {
+    const hapus = el("button", "Hapus", "btn btn-sm btn-outline-danger");
+    hapus.type = "button";
+    hapus.dataset.bsToggle = "modal";
+    hapus.dataset.bsTarget = "#delModal";
+    hapus.dataset.id = p.id;
+    hapus.dataset.nama = p.nama;
+    return baris([p.nama, p.email, p.hp || "-", p.instansi, p.paket, hapus]);
+  }
+
   if (halaman === "pembayaran") {
     const pilih = el("select", "", "form-select form-select-sm status-select");
     pilih.setAttribute("aria-label", "Status pembayaran " + p.nama);
@@ -93,6 +103,44 @@ function segarkan() {
 if (halaman !== "index") {
   $("#search").addEventListener("input", tampilTabel);
   $("#filter").addEventListener("change", tampilTabel);
+}
+
+if (halaman === "pendaftar") {
+  $("#addForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const peserta = {
+      nama: $("#aNama").value.trim(),
+      email: $("#aEmail").value.trim(),
+      hp: $("#aHp").value.trim(),
+      instansi: $("#aInstansi").value.trim(),
+      paket: $("#aPaket").value
+    };
+    let pesan = "";
+    if (kuotaPenuh()) pesan = "Kuota 150 peserta sudah penuh.";
+    else if (!peserta.nama || !peserta.instansi) pesan = "Semua kolom wajib diisi.";
+    else if (emailTerdaftar(peserta.email)) pesan = "Email sudah terdaftar.";
+    $("#addAlert").textContent = pesan;
+    $("#addAlert").classList.toggle("d-none", !pesan);
+    if (pesan) return;
+
+    tambahPeserta(peserta);
+    event.target.reset();
+    bootstrap.Modal.getOrCreateInstance($("#addModal")).hide();
+    tampilTabel();
+    toast("Pendaftar ditambahkan.");
+  });
+
+  let idHapus = null;
+  $("#delModal").addEventListener("show.bs.modal", (event) => {
+    idHapus = Number(event.relatedTarget.dataset.id);
+    $("#delName").textContent = event.relatedTarget.dataset.nama;
+  });
+  $("#delOk").addEventListener("click", () => {
+    simpanData(ambilData().filter((p) => p.id !== idHapus));
+    bootstrap.Modal.getOrCreateInstance($("#delModal")).hide();
+    tampilTabel();
+    toast("Data dihapus.");
+  });
 }
 
 $("#resetData").addEventListener("click", () => {
