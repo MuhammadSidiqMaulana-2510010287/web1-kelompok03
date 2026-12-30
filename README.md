@@ -11,7 +11,7 @@ Proyek tugas Pemrograman Web. TemuDev, pembicara, kampus, dan data peserta adala
 
 ## Tautan
 - GitHub Pages: (isi setelah deployment)
-- Repositori: (isi)
+- Repositori: (https://github.com/MuhammadSidiqMaulana-2510010287/web1-kelompok03.git)
 
 ## Peta halaman
 | Halaman | Isi |
