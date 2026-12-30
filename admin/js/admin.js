@@ -49,8 +49,50 @@ function tampilRingkasan() {
     el("li", `${p.nama} · ${p.paket}`, "list-group-item px-0")));
 }
 
+function cocokFilter(p, pilihan) {
+  if (pilihan === "Semua") return true;
+  if (halaman === "pendaftar") return p.paket === pilihan;
+  if (halaman === "pembayaran") return p.bayar === pilihan;
+  return (p.hadir ? "Hadir" : "Belum hadir") === pilihan;
+}
+
+function badgeBayar(status) {
+  return el("span", status, "badge text-bg-" + WARNA[status]);
+}
+
+function isiBaris(p) {
+  if (halaman === "pembayaran") {
+    const pilih = el("select", "", "form-select form-select-sm status-select");
+    pilih.setAttribute("aria-label", "Status pembayaran " + p.nama);
+    Object.keys(WARNA).forEach((s) => pilih.add(new Option(s, s, false, s === p.bayar)));
+    pilih.addEventListener("change", () => {
+      ubahPeserta(p.id, { bayar: pilih.value, hadir: pilih.value === "Lunas" ? p.hadir : "" });
+      tampilTabel();
+      toast(`Status ${p.nama}: ${pilih.value}`);
+    });
+    return baris([p.nama, p.paket, rupiah(HARGA[p.paket]), pilih]);
+  }
+
+}
+
+function tampilTabel() {
+  const data = ambilData();
+  const kata = $("#search").value.toLowerCase().trim();
+  const pilihan = $("#filter").value;
+  const hasil = data.filter((p) =>
+    `${p.nama} ${p.email} ${p.instansi}`.toLowerCase().includes(kata) && cocokFilter(p, pilihan));
+  $("#rows").replaceChildren(...hasil.map(isiBaris));
+  $("#count").textContent = `Menampilkan ${hasil.length} dari ${data.length} peserta.`;
+}
+
 function segarkan() {
-  tampilRingkasan();
+  if (halaman === "index") tampilRingkasan();
+  else tampilTabel();
+}
+
+if (halaman !== "index") {
+  $("#search").addEventListener("input", tampilTabel);
+  $("#filter").addEventListener("change", tampilTabel);
 }
 
 $("#resetData").addEventListener("click", () => {
