@@ -22,3 +22,45 @@ tombolFilter.forEach((tombol) => {
   });
 });
 
+const form = document.querySelector("#regForm");
+if (form) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    let valid = true;
+
+    form.querySelectorAll("input, select").forEach((input) => {
+      let pesan = "";
+      if (input.type === "checkbox") {
+        if (!input.checked) pesan = "Centang persetujuan terlebih dahulu.";
+      } else if (!input.value.trim()) {
+        pesan = "Wajib diisi.";
+      } else if (!input.checkValidity()) {
+        pesan = "Format isian belum sesuai.";
+      } else if (input.id === "email" && emailTerdaftar(input.value.trim())) {
+        pesan = "Email ini sudah terdaftar.";
+      }
+      document.querySelector(`#${input.id}Error`).textContent = pesan;
+      input.setAttribute("aria-invalid", String(Boolean(pesan)));
+      if (pesan) valid = false;
+    });
+
+    const feedback = document.querySelector("#feedback");
+    if (!valid) {
+      feedback.textContent = "Periksa lagi isian yang ditandai.";
+      return;
+    }
+    if (kuotaPenuh()) {
+      feedback.textContent = "Maaf, kuota 150 peserta sudah penuh.";
+      return;
+    }
+    tambahPeserta({
+      nama: form.nama.value.trim(),
+      email: form.email.value.trim(),
+      hp: form.hp.value.trim(),
+      instansi: form.instansi.value.trim(),
+      paket: form.paket.value
+    });
+    form.reset();
+    feedback.textContent = "Pendaftaran tersimpan. Cek halaman Admin untuk melihat datanya.";
+  });
+}
