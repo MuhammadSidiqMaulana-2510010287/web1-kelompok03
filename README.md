@@ -10,7 +10,7 @@ Proyek tugas Pemrograman Web. TemuDev, pembicara, kampus, dan data peserta adala
 | C | Muhammad Yoga Fahlifi | 2510010433 | Pendaftaran, Data Pendaftar, Kehadiran |
 
 ## Tautan
-- GitHub Pages: (isi setelah deployment](https://muhammadsidiqmaulana-2510010287.github.io/web1-kelompok03/)
+- GitHub Pages:(https://muhammadsidiqmaulana-2510010287.github.io/web1-kelompok03/)
 - Repositori: (https://github.com/MuhammadSidiqMaulana-2510010287/web1-kelompok03.git)
 
 ## Peta halaman
