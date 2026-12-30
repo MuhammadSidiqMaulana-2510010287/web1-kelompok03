@@ -52,6 +52,27 @@
         <tbody id="rows"></tbody>
       </table>
     </div></div>
+    <div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalTitle" aria-hidden="true">
+      <div class="modal-dialog"><form class="modal-content" id="addForm">
+        <div class="modal-header"><h2 class="modal-title fs-5" id="addModalTitle">Tambah pendaftar</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none" id="addAlert" role="alert"></div>
+          <label class="form-label" for="aNama">Nama lengkap</label><input class="form-control mb-3" id="aNama" required>
+          <label class="form-label" for="aEmail">Email</label><input class="form-control mb-3" id="aEmail" type="email" required>
+          <label class="form-label" for="aHp">Nomor WhatsApp</label><input class="form-control mb-3" id="aHp" type="tel" required pattern="[0-9]{10,14}" placeholder="10–14 angka">
+          <label class="form-label" for="aInstansi">Instansi</label><input class="form-control mb-3" id="aInstansi" required>
+          <label class="form-label" for="aPaket">Tiket</label><select class="form-select" id="aPaket" required><option>Seminar</option><option>Seminar + Workshop</option></select>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button><button class="btn btn-primary" type="submit">Simpan</button></div>
+      </form></div>
+    </div>
+    <div class="modal fade" id="delModal" tabindex="-1" aria-labelledby="delModalTitle" aria-hidden="true">
+      <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title fs-5" id="delModalTitle">Hapus pendaftar</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body">Hapus data <strong id="delName"></strong>?</div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-danger" id="delOk">Hapus</button></div>
+      </div></div>
+    </div>
   </main>
 
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
