@@ -32,6 +32,29 @@
         <p>Sabtu, 20 Februari 2027. Semua waktu dalam WITA.</p>
       </div>
     </section>
+    <section class="wrap block">
+      <div class="chips" role="group" aria-label="Saring agenda">
+        <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
+        <button type="button" data-filter="seminar" aria-pressed="false">Seminar</button>
+        <button type="button" data-filter="workshop" aria-pressed="false">Workshop</button>
+      </div>
+      <div class="table-box">
+        <table>
+          <caption>Susunan acara TemuDev 2027</caption>
+          <thead><tr><th scope="col">Waktu</th><th scope="col">Agenda</th><th scope="col">Pengisi</th><th scope="col">Jenis</th></tr></thead>
+          <tbody id="rundownBody">
+            <tr data-type="umum"><td>08.00–08.45</td><td>Registrasi ulang</td><td>Panitia</td><td><span class="tag umum">Umum</span></td></tr>
+            <tr data-type="umum"><td>08.45–09.00</td><td>Pembukaan</td><td>MC</td><td><span class="tag umum">Umum</span></td></tr>
+            <tr data-type="seminar"><td>09.00–10.15</td><td>AI untuk Mahasiswa</td><td>Andi Saputra</td><td><span class="tag seminar">Seminar</span></td></tr>
+            <tr data-type="umum"><td>10.15–10.30</td><td>Rehat kopi</td><td>—</td><td><span class="tag umum">Umum</span></td></tr>
+            <tr data-type="seminar"><td>10.30–11.45</td><td>Keamanan Web Dasar</td><td>Rani Kusuma</td><td><span class="tag seminar">Seminar</span></td></tr>
+            <tr data-type="umum"><td>11.45–13.00</td><td>Istirahat dan makan siang</td><td>—</td><td><span class="tag umum">Umum</span></td></tr>
+            <tr data-type="workshop"><td>13.00–15.30</td><td>Website Pertamamu</td><td>Yusuf Hakim</td><td><span class="tag workshop">Workshop</span></td></tr>
+            <tr data-type="umum"><td>15.30–16.00</td><td>Penutupan dan foto bersama</td><td>Panitia</td><td><span class="tag umum">Umum</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
