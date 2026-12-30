@@ -40,6 +40,25 @@
       </div>
       
     </header>
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3"><div class="card stat h-100"><div class="card-body"><p class="text-secondary small mb-1">Total pendaftar</p><p class="num mb-0" id="sTotal">0</p></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card stat h-100"><div class="card-body"><p class="text-secondary small mb-1">Sudah lunas</p><p class="num mb-0" id="sLunas">0</p></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card stat h-100"><div class="card-body"><p class="text-secondary small mb-1">Sudah hadir</p><p class="num mb-0" id="sHadir">0</p></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card stat h-100"><div class="card-body"><p class="text-secondary small mb-1">Dana terkumpul</p><p class="num mb-0" id="sUang">0</p></div></div></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+        <h2 class="h6 mb-3">Kuota terisi</h2>
+        <div class="progress mb-2" role="progressbar" aria-label="Kuota terisi" id="quota" aria-valuemin="0" aria-valuemax="150"><div class="progress-bar" id="quotaBar"></div></div>
+        <p class="small text-secondary" id="quotaText"></p>
+        <h2 class="h6 mt-4 mb-3">Pilihan tiket</h2>
+        <ul class="list-group list-group-flush" id="paketList"></ul>
+      </div></div></div>
+      <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+        <h2 class="h6 mb-3">Pendaftar terbaru</h2>
+        <ul class="list-group list-group-flush" id="latestList"></ul>
+      </div></div></div>
+    </div>
   </main>
 
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
