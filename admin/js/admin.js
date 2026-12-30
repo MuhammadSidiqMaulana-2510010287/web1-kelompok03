@@ -83,6 +83,17 @@ function isiBaris(p) {
     return baris([p.nama, p.paket, rupiah(HARGA[p.paket]), pilih]);
   }
 
+  const tombol = el("button", p.hadir ? "Batalkan" : "Check-in",
+    "btn btn-sm " + (p.hadir ? "btn-outline-secondary" : "btn-primary"));
+  tombol.type = "button";
+  tombol.disabled = p.bayar !== "Lunas";
+  tombol.addEventListener("click", () => {
+    const jam = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    ubahPeserta(p.id, { hadir: p.hadir ? "" : jam });
+    tampilTabel();
+    toast(p.hadir ? `Check-in ${p.nama} dibatalkan.` : `${p.nama} sudah check-in.`);
+  });
+  return baris([p.nama, p.instansi, badgeBayar(p.bayar), p.hadir || "-", tombol]);
 }
 
 function tampilTabel() {
@@ -140,6 +151,20 @@ if (halaman === "pendaftar") {
     bootstrap.Modal.getOrCreateInstance($("#delModal")).hide();
     tampilTabel();
     toast("Data dihapus.");
+  });
+}
+
+if (halaman === "kehadiran") {
+  $("#exportCsv").addEventListener("click", () => {
+    const aman = (v) => `"${String(v).replace(/^[=+\-@]/, "'$&").replaceAll('"', '""')}"`;
+    const isi = [["Nama", "Instansi", "Tiket", "Pembayaran", "Jam datang"],
+      ...ambilData().map((p) => [p.nama, p.instansi, p.paket, p.bayar, p.hadir || "Belum hadir"])];
+    const csv = isi.map((b) => b.map(aman).join(",")).join("\n");
+    const tautan = document.createElement("a");
+    tautan.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
+    tautan.download = "rekap-temudev.csv";
+    tautan.click();
+    URL.revokeObjectURL(tautan.href);
   });
 }
 
